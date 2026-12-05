@@ -4,7 +4,7 @@ categories: [Linux]
 tags: [Linux]
 toc: true
 --- 
-작성 일자: 미정 
+작성 일자: 26/11/06 ~ (작성중)
 
 ## FD, COLLISION, BOF를 해결하기 위해서 필요했던 기본 지식들
 
