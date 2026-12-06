@@ -120,3 +120,55 @@ toc: true
 	1. 8GB, 16GB처럼 수십억 개의 데이터 칸이 빽빽하게 모여 있다. 개수가 너무 많아서 일일이 이름을 지어줄 수 없으므로, **1번지, 2번지, 3번지... 식으로 '주소(번지)'를 매겨서 관리**한다. 
 	2. 처리속도: 레지스터보다 **느림** (데이터 이동 통로 필요하기 때문)
 	3. 저장용량: 매우 큼
+
+
+### 어셈블리어 코드 실제로 읽어보기 <br>
+
+이 C언어 코드를 어셈블리로 읽어보도록하자.
+````c
+#include<stdio.h>
+
+int main() {
+int a = 1;
+int b = 2;
+int c = a + b;
+
+    printf("%d", c);
+}
+
+````asm
+push        ebp  
+mov         ebp,esp  
+sub         esp,0E4h  
+push        ebx  
+push        esi  
+push        edi  
+lea         edi,[ebp+FFFFFF1Ch]  
+mov         ecx,39h  
+mov         eax,0CCCCCCCCh  
+rep stos    dword ptr es:[edi]  
+mov         ecx,9AC003h  
+call        009A1316  
+mov         dword ptr [ebp-8],1  
+mov         dword ptr [ebp-14h],2  
+mov         eax,dword ptr [ebp-8]  
+add         eax,dword ptr [ebp-14h]  
+mov         dword ptr [ebp-20h],eax  
+mov         eax,dword ptr [ebp-20h]  
+push        eax  
+push        9A7D08h  
+call        009A10CD  
+add         esp,8  
+xor         eax,eax  
+pop         edi  
+pop         esi  
+pop         ebx  
+add         esp,0E4h  
+cmp         ebp,esp  
+call        009A123F  
+mov         esp,ebp  
+pop         ebp  
+ret
+
+````
+
