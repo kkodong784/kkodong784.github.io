@@ -40,3 +40,33 @@ search: false
 .page__content h4 strong {
   color: inherit;
 }
+
+/* 데스크톱 목차: 상단 메뉴 아래, 뷰포트 오른쪽에 고정 */
+@include breakpoint($large) {
+  .layout--single .page__content > .sidebar__right {
+    position: fixed;
+    top: 5rem;
+    inset-inline-end: 1rem;
+    float: none;
+    margin: 0;
+    padding: 0;
+
+    .toc {
+      display: flex;
+      flex-direction: column;
+      max-height: calc(100vh - 6rem);
+      max-height: calc(100dvh - 6rem);
+
+      header {
+        flex-shrink: 0;
+      }
+
+      .toc__menu {
+        min-height: 0;
+        max-height: none;
+        overflow-y: auto;
+        overscroll-behavior-y: contain;
+      }
+    }
+  }
+}
