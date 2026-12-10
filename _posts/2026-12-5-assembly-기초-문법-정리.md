@@ -659,4 +659,5 @@ INT <operand>
 ## 참조
 1. https://rito15.github.io/posts/intel-assembly-memo/
 2. https://coding-factory.tistory.com/651
-3. 제미나이의 답변들 
+3. https://kimhyun2017.tistory.com/124
+4. 제미나이의 답변들 
