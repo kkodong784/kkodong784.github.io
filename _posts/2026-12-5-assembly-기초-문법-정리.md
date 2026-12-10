@@ -433,7 +433,7 @@ CPU의 동작을 제어하거나 연산 결과를 반영하는데 사용되는 �
 - 스택 포인터(SP) 레지스터의 값이 `4byte` 감소한다.
 - 스택은 높은 주소에서부터 낮은 주소로 확장되므로 스택이 커지면 스택의 끝부분(TOP)을 가리키는 `SP` 레지스터의 값이 감소한다.
 
-```text
+```asm
 PUSH <operand(register)>
 ```
 
@@ -441,7 +441,7 @@ PUSH <operand(register)>
 - 스택 상단의 값을 꺼내어 지정한 레지스터에 저장한다.
 - 스택 포인터(SP) 레지스터의 값이 `4byte` 증가한다.
 
-```text
+```asm
 POP <operand(register)>
 ```
 
@@ -452,7 +452,7 @@ POP <operand(register)>
 - 지정한 명령어 주소로 제어를 이동한다.
 - `EIP`의 값을 해당 주소로 바꿔버리는 것이라고 보면 된다.
 
-```text
+```asm
 JMP <이동할 명령어 주소>
 ```
 
@@ -461,13 +461,13 @@ JMP <이동할 명령어 주소>
 - 되돌아올 주소(현재 `EIP`에 저장된 값)를 스택에 저장한다.
 - 프로시저(함수)를 호출하고 제어를 옮긴다.
 
-```text
+```asm
 CALL <프로시저의 시작 주소>
 ```
 
 위 명령어는 아래 명령어와 같다.
 
-```text
+```asm
 PUSH eip<br>JUMP <프로시저의 시작 주소>
 ```
 
@@ -476,13 +476,13 @@ PUSH eip<br>JUMP <프로시저의 시작 주소>
 - 스택에 저장되어 있던 주소로 제어를 이동하여 되돌아온다.
 - `CALL`로 제어를 이동한 경우, 되돌아오기 위해 사용한다.
 
-```text
+```asm
 RET
 ```
 
 위 명령어는 아래 명령어와 같다.
 
-```text
+```asm
 POP eip
 ```
 
@@ -493,7 +493,7 @@ POP eip
 - Move
 - src에 저장된 값을 dest로 복사한다.
 
-```text
+```asm
 MOV <dest> <src>
 ```
 
@@ -502,25 +502,25 @@ MOV <dest> <src>
 - src의 `주솟값`을 dest(레지스터만 가능)로 복사한다.
 - `MOV`로는 두 번에 걸쳐 수행할 동작을 `LEA`로 한 번에 수행할 수 있다.
 
-```text
+```asm
 LEA <dest(register)> <src>
 ```
 
-```text
+```asm
 MOV eax, ebp
 ADD eax, 8
 ```
 
 위 명령어는 아래 명령어와 같은 동작을 수행한다.
 
-```text
+```asm
 LEA eax, [ebp+8]
 ```
 
 `EBP`에 저장된 값에 8을 더하고, 그 값을 `EAX`에 저장한다.
 
 
-```text
+```asm
 MOV eax, ebp+8
 ```
 
@@ -536,7 +536,7 @@ MOV eax, ebp+8
 ```asm
 MOVZX <dest> <src>
 ```
-  
+
 
 ##### MOVSX
 - Move with Sign-Extension
