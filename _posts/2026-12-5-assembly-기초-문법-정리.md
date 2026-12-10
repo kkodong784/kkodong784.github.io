@@ -1,28 +1,16 @@
---- 
-title: "[Assembly] 어셈블리어 기초 문법 정리"
-categories: [Assembly]
-tags: [Assembly]
-toc: true
---- 
-작성일자: 2026/12/5 ~ (작성중) <br>
 
 
-(https://coding-factory.tistory.com/651 이 블로그 읽고 정리함)
-
-
-## 개요 
-
-### 어셈블리어란? 
+## 어셈블리어란? 
 어셈블리어는 대충 기계어와 명령어가 1:1로 대응되는 단어들로 구성되어 있는 저급언어이다. 
 특징이라 한다면 저급 언어이기에 컴파일을 하더라도 간단한 명령으로 실행돼서 실행 속도가 굉장히 빠르다.
 
-### 어셈블리 연산의 특징
+## 어셈블리 연산의 특징
 메모리 주소 간의 연산을 수행할 때, 특정 주소에서 주소로 직접 연산을 할 수 없고, 반드시 레지스터를 거쳐간다. 
 
 예를 들어 메모리 **0x24** 위치의 값을 **0x9A**에 옮기려면
 우선 **0x24**에서 `rax`로 옮기고, `rax`에서 **0x9A**로 옮기는 식이다.
 
-### 어셈블리 명령어 흐름 제어
+## 어셈블리 명령어 흐름 제어
 
 어셈블리 코드 내의 모든 명령어는, 예를 들어
 ```asm
@@ -32,7 +20,7 @@ lea    rcx,[rbp+20h]
 ```
 
 이런 한 줄 한 줄의 명령어는 각자 `1byte` 이상 할당되어 메모리에 저장된다.
-```
+```asm
 00007FF80FE20E2A  mov    rcx,qword ptr [rbp+60h]  
 00007FF80FE20E2E  mov    qword ptr [rbp+30h],rcx  
 00007FF80FE20E32  lea    rcx,[rbp+20h]
@@ -44,89 +32,360 @@ lea    rcx,[rbp+20h]
 순차적 흐름에 따라 현재 명령어의 수행을 마칠 때마다
 `EIP`에 저장된 주소를 증가시키게 된다. 
 
-### WORD 
+## WORD 
 
-**WORD**는 CPU가 한 번에 처리할 수 있는 기본 데이터 처리 단위를 의미한다.
-32비트 머신에서 **WORD**는 32비트, 64비트 머신에서는 64비트로 정의된다.
+**WORD**는 CPU가 한 번에 처리할 수 있는 기본 데이터 처리 단위를 의미한다. 
+32비트 머신에서 **WORD**는 32비트, 64비트 머신에서는 64비트로 정의된다. 
 하드웨어적으로는 CPU의 기본 데이터 처리 단위와 일치하지만,  
 소프트웨어에서 **WORD**는 16비트 타입을 의미한다. 
 
 
-### 숫자 리터럴 
+## 숫자 리터럴 
 
 어셈블리 코드에 작성되는 숫자의 단위 : `byte` 
 
-- **접미어**
+- **접미어** 
     
     - `h` : 16진수 값 
     - `b` : 2진수 값 
 
-(참고) 어셈브리에서 리터럴이란, 별로의 메모리 주소를 거치지 앟ㄴ고 명령어 기계어 코드 자체에 숫자를 직접 박아넣는 형태를 말함.
-예를 들어서(x86),
-`MOV EAX, 10` : (숫자 `10`이 리터럴이자 즉시값으로, 레지스터 EAX에 바로 들어갑니다.)
+(참고) 어셈브리에서 리터럴이란, 별로의 메모리 주소를 거치지 앟ㄴ고 명령어 기계어 코드 자체에 숫자를 직접 박아넣는 형태를 말함. 
+예를 들어서(x86), 
+`MOV EAX, 10` : (숫자 `10`이 리터럴이자 즉시값으로, 레지스터 EAX에 바로 들어갑니다.) 
 
-### 기본 문법
+## 기본 문법 
 
-#### 단항 연산(Unary Operation) 
+### 단항 연산(Unary Operation) 
 
-```text
-<opcode> <operand>
+```asm
+<opcode> <operand> 
 ```
 
-#### 이항 연산(Binary Operation) 
+### 이항 연산(Binary Operation) 
 
-- **Source** : `operand2`
-- **Destination** : `operand1`
+- **Source** : `operand2` 
+- **Destination** : `operand1` 
     
-- `operand2`를 `operand1`에 `opcode` 한다.
+- `operand2`를 `operand1`에 `opcode` 한다. 
 
-```text
-<opcode> <operand1>, <operand2>
+```asm
+<opcode> <operand1>, <operand2> 
 ```
 
-#### 주석(Comment) 
+### 주석(Comment) 
 
-```text
-;<comment>
+```asm
+;<comment> 
 ```
 
-#### 레이블(Label) 
+### 레이블(Label) 
 
-```text
-<Label> : <opcode> <operand1> <operand2> ;<comment>
+```asm
+<Label> : <opcode> <operand1> <operand2> ;<comment> 
 ```
 
-### 자료형 
-#### BYTE 
+## 자료형 
+### BYTE 
 
 - `8` bit (1byte) 
 
-#### WORD 
+### WORD 
 
 - CPU의 기본 처리 단위 
 - `16` bit (2byte) 
 
-#### DWORD 
+### DWORD 
 
-- Double Word
-- `32` bit (4byte)
+- Double Word 
+- `32` bit (4byte) 
 
-#### QWORD 
+### QWORD 
 
-- Quadruple Word
-- `64` bit (8byte)
+- Quadruple Word 
+- `64` bit (8byte) 
 
-#### 부호 있는 자료형
+### 부호 있는 자료형 
 
-- SBYTE (8 bit)
-- SWORD (16 bit)
+- SBYTE (8 bit) 
+- SWORD (16 bit) 
 - SDWORD (32 bit)
 - SQWORD (64 bit)
 
-## 본론 
+## 대괄호 연산자
+
+```asm
+mov eax, ebp
+```
+위의 명령어는 `ebp` 레지스터에 저장된 값을 `eax` 레지스터에 넣으라는 의미다.
+  
+```asm
+mov eax, dword ptr [ebp]
+```
+레지스터 또는 숫자를 대괄호가 감싸는 경우가 있는데,
+대괄호는 마치 C계열 언어의 **포인터 역참조 연산자(`*`)처럼 동작**하여
+해당 레지스터에 저장된 값을 주솟값으로 하는 메모리 위치의 값을 참조한다. 
+위 명령어에서 만약 `ebp` 레지스터 내에 `0x48` 값이 있었다면
+메모리의 `0x48` 주소에 위치한 값을 `eax`에 넣는 동작을 수행한다.
+
+
+여기서 `dword ptr`은 뒤에 나오는 값이 `4byte` 크기의 포인터로 사용된다는 것을 의미한다.
+
+
+```asm
+mov eax, dword ptr [ebp+30h]
+```
+이렇게 대괄호 내에 연산식이 포함된 경우는 연산의 결과값이 가리키는 메모리 위치의 값을 참조하라는 뜻이다. 
+마찬가지로 `ebp` 레지스터 내에 `0x48` 값이 저장되어 있다면 
+위의 명령어는 `ebp + 0x30`, 즉 `0x48 + 0x30 = 0x78` 메모리 위치의 값을 `eax`에 넣으라는 의미가 된다. 
+
+## 레지스터
+### 레지스터(Register)란? 
+
+- CPU 내부의 작은 메모리 공간
+- 기억 장치 중에서 가장 빠르다.
+- CPU와 메모리 사이에서 임시 기억 장치 역할을 수행한다.
+- 각 레지스터는 고유의 용도를 가진다.
+
+### 접두사에 따른 레지스터의 크기 
+
+- 없음 : 16 bit (예 : AX, BX, CX, DX)
+- `E` : 32 bit (예 : EAX, EBX, ECX, EDX)
+- `R` : 64 bit (예 : RAX, RBX, RCX, RDX)
+
+### 레지스터의 크기를 결정하는 것 
+
+- 하드웨어적으로는 CPU 아키텍처에 의해 결정된다.
+- 소프트웨어적으로는 운영체제와 응용 프로그램의 정책에 의해 결정된다.  
+
+### 레지스터의 구조
+
+- 예시 : AX(Accumulator Register)
+
+![image](https://user-images.githubusercontent.com/42164422/139488028-38bf13ba-03c6-4899-a7d7-616aa517a135.png)
+
+- **RAX** : 0 ~ 63 bit
+- **EAX** : 0 ~ 31 bit
+- **AX** : 0 ~ 15 bit
+- **AH** : 8 ~ 15 bit
+- **AL** : 0 ~ 7 bit
+
+  
+각각의 레지스터는 위와 같이 호출되는 이름에 따라 정해진 위치와 크기의 영역을 사용한다. 
+
+
+## 레지스터 종류 
+(32비트 기준으로 작성함) 
+### 범용 레지스터 
+
+![범용 레지스터|412](https://blog.kakaocdn.net/dna/JUiRe/btqTwX4wGwL/AAAAAAAAAAAAAAAAAAAAAP7hEEpPhowkmnxgRfPcWfEa0z2WXeK-57vsurTmNg0n/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1798729199&allow_ip=&allow_referer=&signature=hMO4%2FM4uwlJDrbWrqNuMwWBB47c%3D)
+
+#### EAX
+- Accumulator 
+- 기본 산술(사칙) 연산 레지스터 
+- 함수의 리턴 값이나 연산 결과가 저장된다. 
+- 범용적으로 많이 쓰인다. 
+
+#### EBX
+- Base Address 
+- 배열의 주소를 저장한다. 
+
+#### ECX
+- Counter 
+- 반복문에서 반복 횟수를 기록할 때 주로 사용한다. 
+- `ECX`에 저장된 값은 반복마다 1씩 감소하며, 0이 될 때까지 반복을 이어나간다. 
+
+#### EDX
+- Data
+- AX의 보조 레지스터
+- 연산에 AX의 용량이 부족할 때 확장 용도로 사용된다.
+- 주로 부호 확장 명령, 산술 및 논리 연산 보조 역할을 담당한다.
+
+### 인덱스 레지스터
+
+![인덱스 레지스터|435](https://blog.kakaocdn.net/dna/bloszf/btqTtpNZRiR/AAAAAAAAAAAAAAAAAAAAANTSjncBXj1RkQnrjaaY63Bjo1EDl9DkuRo1f8PblEs8/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1798729199&allow_ip=&allow_referer=&signature=kMF2WTWqd1W98Uvp6A2yZNqNBf0%3D)
+
+#### ESI
+- Source Index
+- 데이터를 조작/복사할 때 원본 데이터의 주소를 저장한다.
+
+#### EDI
+- Destination Index
+- 데이터를 복사할 때 목적지 주소를 저장한다.
+
+### 포인터 레지스터
+
+![포인터 레지스터|438](https://blog.kakaocdn.net/dna/cYVSuw/btqTvQEvc1O/AAAAAAAAAAAAAAAAAAAAABjumsbaXTDYpkkXx7I0yHQfDVBh42SGqqk9_gFgIHTd/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1798729199&allow_ip=&allow_referer=&signature=LXnuQuIh5d2SgwI1R8PRJq3DfMA%3D)
+
+#### EIP
+- Instruction Pointer
+- 프로그램 카운터(Program Counter) 역할을 수행한다.
+- 코드의 실행 흐름을 제어하는 데 사용되는 중요한 레지스터.
+- 바로 다음에 수행할 명령의 주소를 저장한다.
+- 한 줄씩 흐름이 이동할 때마다 `EIP`에 저장된 값은 계속 바뀐다.
+	
+- 참고 : [https://m.blog.naver.com/zxwnstn/221511263055](https://m.blog.naver.com/zxwnstn/221511263055)
+
+#### SFP
+- Stack Frame Pointer
+- 함수가 호출되기 전의 스택 프레임 시작 주소를 저장한다.
+- `RET` 명령어 호출 시 복귀할 지점을 저장한다고 보면 된다.
+- `EBP`는 현재 스택 프레임의 시작 주소를 기억하고,  `SFP`는 이전 스택 프레임의 `EBP` 값을 기억한다.
+
+#### ESP
+- Stack Pointer 
+- 항상 현재 스택의 최상단(TOP) 주소를 저장한다. 
+- `PUSH`, `POP` 명령에 따라 값이 `4 byte`씩 변하며, 유동적이다. 
+- 스택은 높은 주소가 Base, 낮은 주소가 Top이며 위에서 아래로 확장된다. 
+    
+- `EBP`는 스택 프레임 이동 시 값을 직접 넣어주는데 반해,  `ESP`는 `PUSH`와 `POP`에 의해 간접적으로 변한다.(중요) 
+- `SS 레지스터`와 함께 사용된다. 
+	
+#### EBP
+- Base Pointer 
+- 현재 스택 프레임의 시작 주소를 저장한다. 
+- 현재 스택 프레임이 유지되는 동안에는 값이 절대 바뀌지 않는다. 
+- 현재 스택 프레임이 소멸되면 이전 스택 프레임의 시작 주소를 저장한다. 
+    
+- 스택 세그먼트에 있는 함수의 지역변수, 매개변수를 참조하기 위해 사용된다. 
+- `SS 레지스터`와 함께 사용된다. 
+
+### 세그먼트 레지스터 
+#### 세그먼트(Segment)란? 
+주기억장치(메모리)의 일부에 할당되는 논리적 영역. 
+프로그램 시작 시 크기가 정해지는 정적 세그먼트, 런타임에 크기가 변하는 동적 세그먼트로 나눌 수 있다. 
+
+
+#### 세그먼트 종류 
+##### Code Segment (정적)
+- Text Segment라고도 한다. 
+- 프로그램의 명령어를 저장한다. 
+- 프로그램 시작 시 할당되며, 읽기만 가능하다. 
+- `CS 레지스터`에 코드 세그먼트의 시작 주소를 저장한다. 
+##### Data Segment (정적)
+-  초기화된 전역 변수, 정적 변수, 문자열 리터럴이 저장된다. 
+ - 프로그램 시작 시 할당되며, 종료 시 해제된다. 
+ - 런타임에 크기가 변하지 않는다. 
+ - `DS 레지스터`에 데이터 세그먼트의 시작 주소를 저장한다. 
+##### BSS Segment (정적)
+-  초기화되지 않은 전역 변수, 정적 변수가 저장된다. 
+ - 런타임에 크기가 변하지 않는다. 
+##### Heap Segment(정적)
+-  런타임에 프로그래머가 직접 할당한 메모리가 저장되는 영역
+ - 런타임에 크기가 변할 수 있다.
+ - 메모리의 낮은 주소에서 높은 주소 방향으로 저장, 확장된다.
+##### Stack Segment (정적)
+- 런타임에 데이터의 임시 저장을 위해 사용되는 메모리 영역
+- 런타임에 크기가 변할 수 있다.
+- 함수가 실행될 때 할당되고, 함수가 끝날 때 해제된다.
+- 주로 함수 내의 지역변수를 저장한다.
+	    
+- 메모리의 높은 주소에서 낮은 주소 방향으로 저장, 확장된다.
+- 힙과 스택 영역은 서로 반대 방향의 말단에서 서로를 향해 크기를 확장한다.
+	        
+- `SS 레지스터`에 스택 세그먼트의 시작 주소를 저장한다.
+
+#### 세그먼트 레지스터 
+- 세그먼트의 특정 영역에 대한 주소 지정기능을 제공함.
+- 즉, CPU가 메모리를 용도별로 구역을 나누어 쓸 때(=세그먼트), 각 구역의 '시작위치'(기준점)을 적어두는 곳이다. 
+
+##### CS
+- Code Segment
+- 코드 세그먼트의 시작 주소를 저장한다.
+- 이 주솟값에 명령어 포인터(IP) 레지스터가 갖고 있는 오프셋 값을 더하면 메모리에 저장된, 현재 실행해야 할 명령어의 주솟값이 된다.
+
+##### DS
+- Data Segment
+- 데이터 세그먼트의 시작 주소를 저장한다.
+- 이 주소에 명령어의 오프셋 값을 더하면 데이터 영역의 특정 주소를 참조할 수 있다.
+
+##### SS
+- Stack Segment
+- 스택 세그먼트의 시작 주소를 저장한다.
+- SS의 값에 스택 포인터(SP)의 값을 더하면 현재 참조되고 있는 스택의 WORD를 가리킨다.
+
+##### ES
+ - Extra Segment
+ - 스트링 데이터 연산에 보조적으로 사용된다.
+ - 데이터 수신부의 시작 주소를 포함하며, 목적지 인덱스(DI) 레지스터와 연관된다.
+
+##### FS
+- 사용처가 정해지지 않은 여분의 레지스터
+ - FS, GS의 이름도 그냥 E 다음 F, G라서 정해진 이름이라고 한다.
+ - Windows에서는 프로세스의 스레드 정보 블록(TIB)을 가리킬 때 사용된다.
+ - SEH에 콜백 함수에 대한 포인터를 저장할 때도 사용된다.
+##### GS
+- 사용처가 정해지지 않은 여분의 레지스터
+- ES처럼 연산의 보조를 위해 사용된다.
+- 일반적으로 스레드 로컬 저장소(TLS)에 대한 포인터로 사용된다.
+
+### 플레그 레지스터 
+#### EFLAG 레지스터
+CPU의 동작을 제어하거나 연산 결과를 반영하는데 사용되는 레지스터들이다.
+
+예를 들어서, 프로그램에 if (A == B) {abcd}같은 조건문을 실행할 때, CPU는 EFLAGS라는 전광판에 불이 켜졌는지(1) 꺼졌는지(0)를 보고 abcd(동작들)을 실행하는지 결정할때 사용하는 레지스터이다.
+
+
+결국 우리가 코드로 짜는 수많은 `if`, `while`, `for` 같은 
+조건문과 반복문들이 CPU 입장에서는 "계산해보고 -> EFLAGS 전광판 
+확인하고 -> 실행할지 말지 결정하는 과정"의 연속인 셈인 것이다.
+
+#### 상태 
+- 플래그를 `1`로 설정하는 것을 `SET`이라고 함 (전구 켜짐)
+- 플래그를 `0`으로 설정하는 것을 `RESET` 또는 `CLEAR` 라고 한다. (전구 꺼짐)
+![[Pasted image 20261210115913.png|531]]
+
+##### CF
+- Carry 
+- 연산 시 올림수가 발생하는 경우 `SET` 
+- 캐리 플레그는 부호 없는 산술 연산자의 결과가 목적지에 저장할 수 없을 만큼 큰 경우에 발생한다. 이럴 경우 캐리 플레그는 1로 설정한다.
+
+##### PF
+- Parity 
+- 연산 결과에서 1인 비트의 수가 짝수이면 `SET` 
+
+##### AF
+- Auxilary 
+- 특별한 산술 연산에 사용되며, 3번 비트에서 4번 비트로 올림수가 발생하면 `SET`
+
+##### ZF
+- Zero
+- 산술 또는 비교 연산의 결과가 0이 아닐 경우 `SET`
+- 제로 플레그는 산술 논리 연산의 결과가 0일 때에 1로 설정한다. 리버스 엔지니어링에서는 제로 플레그는 구조를 추적하는데 매우 중요한 플래그이다.
+
+##### SF
+- Sign
+- 산술 연산의 결과가 음수일 경우 `SET`
+- 부호 플레그는 산술 논리 연산의 결과가 음수일 경우 발생하는 플레그이다. 결과가 음수라면 1로 설정한다.
+
+##### TF
+- Trap
+- 디버그 프로그램에서 사용된다.
+- `SET`이 되면 명령어를 하나씩 순차적으로 실행한다.
+- 플래그가 0일때 CPU는 보통대로 명령을 실행하지만, 1일 때는 CPU는 한 명령을 실행할 때마다 자동적으로 내부 인터럽트를 발생한다.
+
+##### IF
+- Interrupt
+- `SET`이 되면 입출력 장치와 같은 외부 인터럽트를 처리해야 함을 나타낸다.
+- 플래그가 0일때 INTR 단자로부터의 외부 인터럽트 요구는 무시하고, 1일 때는 외부 인터럽트 요구를 받아들인다. 
+
+##### DF
+- Direction
+- 문자열 처리 방향을 나타낸다.
+- `SET` : 정방향(주솟값 감소)
+- `CLEAR` : 역방향(주솟값 증가)
+- 스트링 조작을 할 때에 이 플래그가 0이면 0번지를 나타내는 레지스터 값이 자동적으로 증가하고 1이면 레지스터값은 자동적으로 감소한다
+
+##### OF
+- Overflow
+- 부호 있는 연산의 결과가 범위를 넘어설 경우 `SET` 
+- 오버플로 플레그는 부호있는 산술 연산의 결과가 너무 크거나 작아서 목적지에 저장할 수 없을 때 발생하며 이때 오버플로 플래그는 1로 설정한다. 즉 Carry Flag와 차이는 부호가 있느냐 없느냐이다.
+
+
+## 명령어 
+
 ### Intel 문법과 AT&T 문법 
 어셈블리어에는 Intel문법과 AT&T 문법이 존재하며 또한 이들은 서로 호환되지 않습니다. 
-서로의 문법에 대해 차이점이 존재하는데, 개발자들이 많이 사용하는 것은 Intel문법이다. (이 포스팅도 Intel 문법 기준으로 작성되었다.)
+서로의 문법에 대해 차이점이 존재하는데, 개발자들이 많이 사용하는 것은 Intel문법이다. (이 포스팅도 Intel 문법 기준으로 작성되었다.) 
 
 ### 두 문법의 명령어 수행 방식
 
@@ -154,76 +413,241 @@ lea    rcx,[rbp+20h]
 - AT&T (앞에 %를 붙임)
 	ex) %EAX, %EBX, %EBP
 
+### 어셈블리어 명령어 정리
 
-### 어셈블리에서 사용되는 레지스터 종류
-#### 범용 레지스터
+#### 1. 미분류
+##### NOP
+- No Operation
+- 아무것도 하지 않는다.
 
-![범용 레지스터|412](https://blog.kakaocdn.net/dna/JUiRe/btqTwX4wGwL/AAAAAAAAAAAAAAAAAAAAAP7hEEpPhowkmnxgRfPcWfEa0z2WXeK-57vsurTmNg0n/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1798729199&allow_ip=&allow_referer=&signature=hMO4%2FM4uwlJDrbWrqNuMwWBB47c%3D)
+#### 2. 스택 조작
+##### PUSH
+- 지정한 레지스터에 저장된 값을 스택 상단에 저장한다.
+- 스택 포인터(SP) 레지스터의 값이 `4byte` 감소한다.
+- 스택은 높은 주소에서부터 낮은 주소로 확장되므로 스택이 커지면 스택의 끝부분(TOP)을 가리키는 `SP` 레지스터의 값이 감소한다.
 
-- **EAX :** 사칙연산 등 산술 연산에 자동으로 사용되며, 함수의 반환 값을 처리할 때도 사용됩니다.
-- **EBX :** 간접 번지 지정에 사용됩니다. 산수, 변수를 저장합니다. 
-	- (참고) 번지 데이터가 메모리(RAM)의 어디에 저장되어 있는지 알려주는 주소이다. 
-- **ECX :** 반복(Loop)에서 반복 Count 역할을 수행합니다.
-- **EDX :** EAX를 보조하는 역할을 합니다. 예를 들어 나누기를 진행할 경우 몫은 EAX에 나머지는 EDX에 저장됩니다. 
-#### 인덱스 레지스터
+```text
+PUSH <operand(register)>
+```
 
-![인덱스 레지스터|435](https://blog.kakaocdn.net/dna/bloszf/btqTtpNZRiR/AAAAAAAAAAAAAAAAAAAAANTSjncBXj1RkQnrjaaY63Bjo1EDl9DkuRo1f8PblEs8/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1798729199&allow_ip=&allow_referer=&signature=kMF2WTWqd1W98Uvp6A2yZNqNBf0%3D)
+##### POP
+- 스택 상단의 값을 꺼내어 지정한 레지스터에 저장한다.
+- 스택 포인터(SP) 레지스터의 값이 `4byte` 증가한다.
 
-- **ESI :** 복사나 비교를 할 경우 출발지 주소를 저장하는 레지스터입니다.
-- **EDI :** 복사나 비교를 할 경우 목적지 주소를 저장하는 레지스터입니다.
-#### 포인터 레지스터
+```text
+POP <operand(register)>
+```
 
-![포인터 레지스터|438](https://blog.kakaocdn.net/dna/cYVSuw/btqTvQEvc1O/AAAAAAAAAAAAAAAAAAAAABjumsbaXTDYpkkXx7I0yHQfDVBh42SGqqk9_gFgIHTd/img.png?credential=yqXZFxpELC7KVnFOS48ylbz2pIh7yKj8&expires=1798729199&allow_ip=&allow_referer=&signature=LXnuQuIh5d2SgwI1R8PRJq3DfMA%3D)
+#### 3. 프로시저
 
-- **EIP :** 다음에 실행할 명령어의 주소를 가지고 있는 레지스터입니다. 현재 실행하고 있는 명령어가 종료되면 이 레지스터에 있는 명령어를 실행하게 됩니다.
-- **ESP :** Stack Pointer의 가장 최근에 저장된 공간의 주소를 저장하는 레지스터입니다.
-- **EBP :** Stack Pointer의 기준점(바닥 부분)을 저장하는 레지스터입니다. 
+##### JMP
+- Jump
+- 지정한 명령어 주소로 제어를 이동한다.
+- `EIP`의 값을 해당 주소로 바꿔버리는 것이라고 보면 된다.
 
-(솔직히 말해서 일단 참고한 블로그에 있는 내용을 적긴했는데 아직까지 정확히 뭔지는 모르겠다.)
+```text
+JMP <이동할 명령어 주소>
+```
+
+##### CALL
+
+- 되돌아올 주소(현재 `EIP`에 저장된 값)를 스택에 저장한다.
+- 프로시저(함수)를 호출하고 제어를 옮긴다.
+
+```text
+CALL <프로시저의 시작 주소>
+```
+
+위 명령어는 아래 명령어와 같다.
+
+```text
+PUSH eip<br>JUMP <프로시저의 시작 주소>
+```
+
+##### RET
+- Return
+- 스택에 저장되어 있던 주소로 제어를 이동하여 되돌아온다.
+- `CALL`로 제어를 이동한 경우, 되돌아오기 위해 사용한다.
+
+```text
+RET
+```
+
+위 명령어는 아래 명령어와 같다.
+
+```text
+POP eip
+```
 
 
-### 어셈블리어 기본 명령어 정리
-(따로 정리할까 생각이 들었는데, 이 표 형식이 가장 이해가 잘 되는거 같다.)
+#### 4. 데이터 복사
 
-| 명령어      | 예제              | 설명                            | 분류     |
-| :------- | :-------------- | :---------------------------- | :----- |
-| **push** | `push eax`      | `eax`의 값을 스택에 저장              | 스택 조작  |
-| **pop**  | `pop eax`       | 스택 가장 상위에 있는 값을 꺼내서 `eax`에 저장 | 스택 조작  |
-| **mov**  | `mov eax, ebx`  | 메모리나 레지스터의 값을 옮길 때 사용         | 데이터 이동 |
-| **lea**  | `LEA  EDX, EBP` | 메모리의 주소값을 저장할 때 사용            | 데이터 이동 |
-| **inc**  | `inc eax`       | `eax`의 값을 1 증가시킴 (`++`)       | 데이터 조작 |
-| **dec**  | `dec eax`       | `eax`의 값을 1 감소시킴 (`--`)       | 데이터 조작 |
-| **add**  | `add eax, ebx`  | 레지스터나 메모리의 값을 덧셈할 때 사용        | 논리, 연산 |
-| **sub**  | `sub eax, ebx`  | 레지스터나 메모리의 값을 뺄셈할 때 사용        | 논리, 연산 |
-| **call** | `call proc`     | 프로시저(함수)를 호출                  | 프로시저   |
-| **ret**  | `ret`           | 호출했던 바로 다음 지점으로 복귀            | 프로시저   |
-| **cmp**  | `cmp eax, ebx`  | 레지스터와 레지스터의 값을 비교             | 비교     |
-| **jmp**  | `jmp proc`      | 특정한 곳으로 분기(이동)                | 분기     |
-| **int**  | `int $0x80`     | OS에 할당된 인터럽트 영역을 통해 시스템 콜 호출  | 인터럽트   |
-| **nop**  | `nop`           | 아무 동작도 하지 않음 (No Operation)   | 기타     |
+##### MOV
+- Move
+- src에 저장된 값을 dest로 복사한다.
 
-그리고 위에서 보이다싶이, 어셈블리 명령어를 공부하다보면 계속 만나는 '스택' 이라는 용어 또한 알아보자. 
-### '스택' 이란? 
+```text
+MOV <dest> <src>
+```
 
-#### 의미
+##### LEA
+- Load Effective Address
+- src의 `주솟값`을 dest(레지스터만 가능)로 복사한다.
+- `MOV`로는 두 번에 걸쳐 수행할 동작을 `LEA`로 한 번에 수행할 수 있다.
+
+```text
+LEA <dest(register)> <src>
+```
+
+```text
+MOV eax, ebp
+ADD eax, 8
+```
+
+위 명령어는 아래 명령어와 같은 동작을 수행한다.
+
+```text
+LEA eax, [ebp+8]
+```
+
+`EBP`에 저장된 값에 8을 더하고, 그 값을 `EAX`에 저장한다.
+
+
+```text
+MOV eax, ebp+8
+```
+
+이렇게 하면 되지 않을까하는 생각이 들 수도 있는데,
+`[]`로 감싸지지 않은 연산식은 허용되지 않는다.
+그래서 `LEA`가 필요한 것이다.
+
+##### MOVZX
+- Move with Zero-Extension
+- src에 저장된 값을 dest로 복사한다.
+- dest의 크기가 src보다 큰 경우, dest의 남은 비트를 0으로 채운다.
+
+```asm
+MOVZX <dest> <src>
+```
+  
+
+##### MOVSX
+- Move with Sign-Extension
+- src에 저장된 값을 dest로 복사한다.
+- dest의 크기가 src보다 큰 경우, dest의 남은 비트를 부호 비트로 채운다.
+
+```asm
+MOVSX <dest> <src>
+```
+
+##### MOVS
+- Move String
+- `ESI`(Source Index)에 저장된 주소에 위치한 문자열을  
+    `EDI`(Destination Index)에 저장된 주소에 복사한다.
+
+```asm
+MOVS
+```
+  
+
+#### 5. 연산
+
+##### INC
+- Increment
+- 대상 레지스터의 값을 1 증가시킨다.
+
+```asm
+INC <operand(register)>
+```
+
+##### DEC
+- Decrement
+- 대상 레지스터의 값을 1 감소시킨다.
+
+```asm
+DEC <operand(register)>
+```
+
+##### ADD
+- src, dest에 저장된 값을 서로 더하여 dest에 저장한다.
+```asm
+ADD <dest>, <src>
+```
+
+```asm
+; eax에 저장된 값에 0x10을 더한다.
+ADD eax, 10
+
+; 0x7FF80BF4FAD8 메모리 주소에 저장된 값과 eax에 저장된 값을 더하여 eax에 저장한다.
+
+ADD eax, dword ptr [7FF80BF4FAD8h]|
+```
+
+##### SUB
+- Subtract
+- dest에 저장된 값에 src에 저장된 값을 빼서 dest에 저장한다.
+
+```asm
+SUB <dest>, <src>
+```
+
+##### CMP
+- Compare
+- dest와 src의 값을 비교한다.
+- 연산 결과로 `ZF`, `SF`, `OF`와 같은 플래그 레지스터의 값이 설정된다.
+- 조건부 점프(`JA`, `JB`, `JE`, `JNE`, …) 명령어가 이어 나오는 경우가 많다.
+
+```asm
+CMP <dest>, <src>
+```
+
+```asm
+; AL(AX 하위 1바이트) 레지스터의 값이 0xE8인지 비교한다.
+CMP    al, 0E8h
+
+; RBP, RAX 레지스터에 저장된 값이 서로 같은지 비교한다.
+CMP    rbp, rax
+
+; 메모리의 0x7FF80BF4FAD8 주소에 저장된 값이 0인지 비교한다.
+CMP    dword ptr [7FF80BF4FAD8h], 0
+```
+
+
+#### 6. 인터럽트
+
+##### INT
+
+- 소프트웨어 인터럽트를 발생시켜 OS의 서브루틴을 호출한다.
+- 피연산자는 상수만 사용할 수 있다.
+
+```asm
+INT <operand>
+```
+
+
+---
+
+그리고 어셈블리 명령어를 공부하다보면 계속 만나는 '스택' 이라는 용어 또한 알아보자. 
+## 스택 이란?
+
+### 의미
 메모리(RAM)의 한 영역 이다. 
 자료구조에서 배운 스택의 특징처럼, 데이터를 (임시로) 스택 구조로 쌓아두고 사용하는 메모리 구역이다. 
 이때, RAM의 일부이기 때문에, 스택의 모든 칸에도 번지(메모리 주소)가 붙어 있다. 
 
-#### 레지스터와 스택과 관련성
-스택이라는 공간 자체는 RAM에 있지만, 지금 스택의 어디 주소에 있는 데이터가 있는지를 기억하고 다루기 위해 
-전용 레지스터를 사용한다. 
+### 레지스터와 스택과 관련성
+스택이라는 공간 자체는 RAM에 있지만, 지금 스택의 어디 주소에 있는 데이터가 있는지를 기억하고 다루기 위해 전용 레지스터를 사용한다. 
 
-#### 메모리와 레지스터의 차이
+### 메모리와 레지스터의 차이
 메모리와 레지스터의 차이에 대해서 간단하게 설명해보자면, 
-#####  1. 레지스터 (Register)
+#### 1. 레지스터 (Register)
 - **위치:** CPU **내부**에 있음.
 - **특징
 	1. 개수가 아주 적기 때문에 번호(번지)를 붙일 필요 없이 **각각 고유한 '이름(ex. ESP 등)'으로 직접 부른다. 
 	2. 처리속도: 가장 빠름 
 	3. 저장용량: 매우 작음
 	
-#####  2. 메모리 (RAM)
+####  2. 메모리 (RAM)
 - **위치:** CPU **외부**에 꽃혀있음.
 - **특징
 	1. 8GB, 16GB처럼 수십억 개의 데이터 칸이 빽빽하게 모여 있다. 개수가 너무 많아서 일일이 이름을 지어줄 수 없으므로, **1번지, 2번지, 3번지... 식으로 '주소(번지)'를 매겨서 관리**한다. 
@@ -232,60 +656,7 @@ lea    rcx,[rbp+20h]
 
 
 
-### 어셈블리어 코드 실제로 읽어보기
-
-```c
-#include<stdio.h>
-
-int main() {
-    int a = 1;
-    int b = 2;	
-    int c = a + b;
-    
-    printf("%d", c);
-}
-
-```
-
-```asm
- push        ebp  
- mov         ebp,esp  
- sub         esp,0E4h  
- push        ebx  
- push        esi  
- push        edi  
- lea         edi,[ebp+FFFFFF1Ch]  
- mov         ecx,39h  
- mov         eax,0CCCCCCCCh  
- rep stos    dword ptr es:[edi]  
- mov         ecx,9AC003h  
- call        009A1316  
- mov         dword ptr [ebp-8],1  
- mov         dword ptr [ebp-14h],2  
- mov         eax,dword ptr [ebp-8]  
- add         eax,dword ptr [ebp-14h]  
- mov         dword ptr [ebp-20h],eax  
- mov         eax,dword ptr [ebp-20h]  
- push        eax  
- push        9A7D08h  
- call        009A10CD  
- add         esp,8  
- xor         eax,eax  
- pop         edi  
- pop         esi  
- pop         ebx  
- add         esp,0E4h  
- cmp         ebp,esp  
- call        009A123F  
- mov         esp,ebp  
- pop         ebp  
- ret  
-
-```
-
-해석하면 다음과 같다.
-(작성중)
-
-### 참조
+## 참조
 1. https://rito15.github.io/posts/intel-assembly-memo/
 2. https://coding-factory.tistory.com/651
+3. 제미나이의 답변들 
