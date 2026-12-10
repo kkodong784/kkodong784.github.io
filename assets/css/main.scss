@@ -8,6 +8,36 @@ search: false
 @import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}";
 @import "minimal-mistakes";
 
+/* 코드 블록: 본문보다 짙은 청회색 배경과 은은한 테두리 */
+.page__content {
+  div.highlighter-rouge,
+  figure.highlight,
+  pre {
+    background-color: #181e28;
+    border: 1px solid #394353;
+    border-radius: 8px;
+  }
+
+  pre {
+    padding: 1em;
+
+    code {
+      background-color: transparent;
+    }
+  }
+
+  /* 구문 강조 래퍼 안에서는 테두리를 중복해서 그리지 않음 */
+  div.highlighter-rouge pre,
+  figure.highlight pre {
+    background-color: transparent;
+    border: 0;
+  }
+
+  .highlight table pre {
+    padding: 0;
+  }
+}
+
 /* 굵은 글자: 분홍색 */
 .page__content strong {
   color: #f472b6;
